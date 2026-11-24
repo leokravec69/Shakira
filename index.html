@@ -117,6 +117,24 @@ svg.chart{width:100%;height:150px}
 .nw a{font-size:13.5px;font-weight:650;color:var(--accent);text-decoration:none}
 .nw-more{margin-top:8px;font-weight:700;color:var(--accent);font-size:14.5px}
 
+
+/* --- Выставки --- */
+.shw .cats{margin-top:2px}
+.aw-th{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:none}
+.aw-ic{width:46px;height:46px;border-radius:12px;background:var(--soft,#f3ece4);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.aw-big{width:100%;max-height:320px;object-fit:contain;border-radius:14px;background:#f4f1ee;margin-top:4px;cursor:pointer}
+
+/* --- Как прошёл день --- */
+.dy-h{display:flex;align-items:center;gap:8px;justify-content:space-between}.dy-h h3{margin:0}
+.dy-st{font-size:13px;font-weight:700;color:#c2571a;background:#fff1e3;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.dy-q{margin-top:12px}.dy-t{font-weight:650;font-size:15px;margin-bottom:6px}
+.dy-emo button{font-size:22px;padding:4px 14px}
+.dy-sum{display:flex;align-items:flex-end;gap:16px;margin-top:10px}
+.dy-idx{display:flex;flex-direction:column;align-items:center;min-width:70px}.dy-idx b{font-size:38px;line-height:1;color:var(--accent)}.dy-idx span{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.2;margin-top:4px}
+.dy-week{flex:1;display:flex;gap:6px;align-items:flex-end;height:74px}
+.dy-b{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.dy-b i{display:block;width:100%;max-width:22px;border-radius:7px;background:var(--accent)}.dy-b span{font-size:11px;color:var(--muted);margin-top:4px}
+.dy-act{display:flex;gap:8px;margin-top:12px}.dy-act .btn{flex:1;font-size:14px;padding:10px 8px}
 </style>
 </head>
 <body>
@@ -160,6 +178,7 @@ const TEMPLATES={
 const DEFAULT={
   dog:{name:'Шакира',fullName:'Сердолика Тайная Хранительница',breed:'Той-пудель',sex:'Девочка',birth:'2026-06-01',color:'Рыжий',chip:'',passport:'',vet:'',vetPhone:'',food:'',allergy:'',notes:'',photo:'data:image/jpeg;base64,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'},
   weights:[],
+  heights:[],
   records:[
     {id:'r1',cat:'worm',title:'Гельминтал суспензия',date:'2026-06-25',note:'По ветпаспорту',repeat:0,until:''},
     {id:'r2',cat:'worm',title:'Гельминтал суспензия',date:'2026-07-06',note:'По ветпаспорту',repeat:0,until:''},
@@ -176,6 +195,7 @@ const DEFAULT={
   remindTime:'10:00'
 };
 let D=load();
+D.heights=D.heights||[];
 /* разовая чистка: 16.11 Симпарика отметилась случайным нажатием, настоящая — 17.11 */
 if(!D.fix1){const a=D.records.find(r=>r.cat==='tick'&&r.date==='2026-11-16'&&/симпарик/i.test(r.title)),b=D.records.find(r=>r.cat==='tick'&&r.date==='2026-11-17'&&/симпарик/i.test(r.title));
  if(a&&b)D.records=D.records.filter(r=>r!==a);D.fix1=1;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
@@ -235,9 +255,94 @@ function badge(dt){
 }
 const icon=c=>`<div class="ic" style="background:color-mix(in srgb,${CATS[c].c} 16%,white)">${CATS[c].i}</div>`;
 
+/* ============ КАК ПРОШЁЛ ДЕНЬ ============ */
+const YN=(a,b)=>[['y',a||'Да',2],['n',b||'Нет',0]];
+const MOOD={k:'mood',q:'Настроение сегодня',o:[['4','😄',3],['3','🙂',2],['2','😐',1],['1','😔',0]],emo:1};
+const DAYQ={dog:[
+  {k:'walk',q:'Сколько гуляли?',o:[['0','Не гуляли',0],['30','До 30 мин',1],['60','30–60 мин',2],['90','Больше часа',3]]},
+  {k:'door',q:['Встречал у двери?','Встречала у двери?'],o:YN('Да! 🥰')},
+  {k:'cmd',q:['Слушался команд?','Слушалась команд?'],o:[['y','Отлично',2],['m','Так себе',1],['n','Совсем нет',0]]},
+  {k:'play',q:'Играли вместе?',o:YN()},MOOD],
+ cat:[
+  {k:'purr',q:['Мурчал у вас на руках?','Мурчала у вас на руках?'],o:YN('Да! 🥰')},
+  {k:'play',q:'Играли (удочка, мячик)?',o:YN()},
+  {k:'sleep',q:['Спал рядом с вами?','Спала рядом с вами?'],o:YN()},
+  {k:'pet',q:['Сам пришёл погладиться?','Сама пришла погладиться?'],o:YN()},MOOD]};
+function dyHost(){return D.dog}
+function dySp(){return 'dog'}
+function dyFem(){const h=dyHost();return h.sex==='Девочка'||(!h.sex&&dySp()==='cat')}
+function dyQs(){return DAYQ[dySp()]||DAYQ.dog}
+function dyDays(){const h=dyHost();if(!h.days)h.days={};return h.days}
+function dyScore(a){if(!a)return null;const qs=dyQs();let s=0,m=0,n=0;qs.forEach(q=>{const mx=Math.max(...q.o.map(o=>o[2]));m+=mx;const o=q.o.find(o=>o[0]===a[q.k]);if(o){s+=o[2];n++}});return n?Math.round(s/m*100):null}
+function dyDone(a){return a&&dyQs().every(q=>a[q.k]!=null)}
+function dyStreak(){const d=dyDays();let day=today(),n=0;if(!d[day])day=addDays(day,-1);while(d[day]&&Object.keys(d[day]).length){n++;day=addDays(day,-1)}return n}
+let dyEdit=false;
+function dySet(k,v){const d=dyDays();const t=today();d[t]=d[t]||{};d[t][k]=d[t][k]===v?undefined:v;if(d[t][k]===undefined)delete d[t][k];
+  Object.keys(d).sort().slice(0,-60).forEach(x=>delete d[x]);save();
+  if(dyDone(d[t])){dyEdit=false;toast(dyHost().name+': день записан 🐾');typeof goal==='function'&&goal('day_done')}
+  const y=window.scrollY;render();window.scrollTo(0,y)}
+function dyWeek(){const d=dyDays();const wd=['вс','пн','вт','ср','чт','пт','сб'];let h='';
+  for(let i=6;i>=0;i--){const day=addDays(today(),-i);const sc=dyScore(d[day]);h+=`<div class="dy-b"><i style="height:${sc==null?4:Math.max(8,sc)}%;${sc==null?'opacity:.25':''}"></i><span>${wd[parse(day).getDay()]}</span></div>`}
+  return `<div class="dy-week">${h}</div>`}
+function dayCard(){const h=dyHost();if(!h||!h.name&&!h.species)return'';const a=dyDays()[today()];const fem=dyFem();const st=dyStreak();
+  if(dyDone(a)&&!dyEdit){const sc=dyScore(a);
+    return `<div class="card dy"><div class="dy-h"><h3>✅ День записан</h3>${st>1?`<span class="dy-st">🔥 ${st} ${plural(st,'день','дня','дней')} подряд</span>`:''}</div>
+      <div class="dy-sum"><div class="dy-idx"><b>${sc}</b><span>индекс<br>счастья</span></div>${dyWeek()}</div>
+      <p class="note" style="margin:8px 0 0">${sc>=80?'Отличный день! '+esc(h.name)+' '+(fem?'счастлива':'счастлив')+' 🥰':sc>=50?'Хороший день. Завтра можно ещё немного поиграть 🙂':'Непростой день. Побудьте завтра рядом подольше 💛'}</p>
+      <div class="dy-act"><button class="btn ghost small" onclick="dyEdit=true;render()">Изменить ответы</button><button class="btn ghost small" onclick="dyRemind()">🔔 Напоминать вечером</button></div></div>`}
+  return `<div class="card dy"><div class="dy-h"><h3>${h.name?esc(h.name)+', как':'Как'} прошёл день?</h3>${st?`<span class="dy-st">🔥 ${st}</span>`:''}</div>
+    <p class="note" style="margin:0 0 6px">Пара касаний — и видно, как ${fem?'она':'он'} себя чувствует.</p>
+    ${dyQs().map(q=>`<div class="dy-q"><div class="dy-t">${Array.isArray(q.q)?q.q[fem?1:0]:q.q}</div><div class="cats ${q.emo?'dy-emo':''}">${q.o.map(o=>`<button class="${a&&a[q.k]===o[0]?'on':''}" onclick="dySet('${q.k}','${o[0]}')">${o[1]}</button>`).join('')}</div></div>`).join('')}
+    ${dyEdit?`<button class="btn ghost small" style="margin-top:10px" onclick="dyEdit=false;render()">Готово</button>`:''}</div>`}
+function dyRemind(){const h=dyHost();const t=today().replace(/-/g,'');const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const e=s=>String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lapki//RU','METHOD:PUBLISH','BEGIN:VEVENT','UID:day-'+(h.id||'pet')+'@lapki','DTSTAMP:'+stamp,'DTSTART:'+t+'T210000','DURATION:PT5M','RRULE:FREQ=DAILY',
+    'SUMMARY:'+e('🐾 '+(h.name?h.name+', как':'Как')+' прошёл день?'),'DESCRIPTION:'+e('Отметьте день в приложении: '+location.href.split('#')[0]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Как прошёл день?','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  shareFile('kak-proshel-den.ics',ics,'text/calendar');toast('Добавьте событие в календарь — он будет напоминать в 21:00')}
+/* ============ ВЫСТАВКИ И НАГРАДЫ ============ */
+const SHOW_ST=[['yes','Участвуем'],['want','Хотим попробовать'],['no','Не участвуем']];
+const SHOW_INT={dog:[['shows','🏆 Выставки'],['train','🎓 Дрессировка'],['sport','🥏 Спорт: аджилити, фрисби'],['photo','📸 Фотосессии'],['travel','✈️ Путешествия'],['friendly','☕ Дог-френдли места'],['breed','🐾 Разведение']],
+  cat:[['shows','🏆 Выставки'],['photo','📸 Фотосессии'],['travel','✈️ Путешествия'],['games','🧶 Игры и игрушки'],['groom','✂️ Груминг'],['breed','🐾 Разведение']]};
+const AW_HINT={dog:['ЛПП — лучший представитель породы','CAC','CACIB','Юный чемпион России','Чемпион России','Лучший щенок','Лучший беби'],
+  cat:['Best in Show','Номинация','CAC','CACIB','Чемпион','Интерчемпион','Лучший котёнок']};
+function shHost(){return D.dog}
+function shSp(){return 'dog'}
+function shData(){const h=shHost();if(!h.show)h.show={st:'',ints:[],awards:[]};h.show.ints=h.show.ints||[];h.show.awards=h.show.awards||[];return h.show}
+function shRender(){const y=window.scrollY;render();window.scrollTo(0,y)}
+function setShowSt(k){const s=shData();s.st=s.st===k?'':k;save();shRender()}
+function toggleShowInt(k){const s=shData();s.ints=s.ints.includes(k)?s.ints.filter(x=>x!==k):[...s.ints,k];save();shRender()}
+function showCard(){const s=shData(),sp=shSp();const aw=[...s.awards].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  return `<div class="card shw"><h3>🏆 Выставки и награды</h3>
+    <label>Участвуете в выставках?</label><div class="cats">${SHOW_ST.map(([k,l])=>`<button class="${s.st===k?'on':''}" onclick="setShowSt('${k}')">${l}</button>`).join('')}</div>
+    ${s.st!=='no'?`<label style="margin-top:14px">Награды и титулы</label>
+    ${aw.length?aw.map(a=>`<div class="row tap" onclick="openAward('${a.id}')">${a.photo?`<img class="aw-th" src="${a.photo}" alt="">`:'<div class="aw-ic">🏅</div>'}<div class="grow"><div class="t" style="white-space:normal">${esc(a.title)}</div><div class="s">${[a.date?fmt(a.date)+' '+a.date.slice(0,4):'',a.event].filter(Boolean).map(esc).join(' · ')}</div></div><span class="chev">›</span></div>`).join(''):`<div class="empty" style="padding:8px 4px">Пока наград нет. Добавьте диплом — фото сохранится здесь.</div>`}
+    <button class="btn sec" style="margin-top:10px" onclick="openAward()">＋ Добавить награду</button>`:''}
+    <label style="margin-top:14px">Что ${sp==='cat'?'вам и кошке':'вам и собаке'} интересно</label>
+    <div class="cats">${(SHOW_INT[sp]||SHOW_INT.dog).map(([k,l])=>`<button class="${s.ints.includes(k)?'on':''}" onclick="toggleShowInt('${k}')">${l}</button>`).join('')}</div>
+    <p class="note" style="margin-top:8px">По интересам будем подбирать новости и мероприятия.</p></div>`}
+let AWD=null;
+function openAward(id){const s=shData();const a=id?s.awards.find(x=>x.id===id):null;AWD=a?{...a}:{id:'',date:today(),title:'',event:'',note:'',photo:''};awSheet()}
+function awKeep(){const g=k=>document.getElementById('aw-'+k);if(!g('title'))return;['date','title','event','note'].forEach(k=>AWD[k]=g(k).value.trim())}
+function awSheet(){const sp=shSp();
+  sheet(`<h3>🏅 ${AWD.id?'Награда':'Новая награда'}</h3>
+    <label>Награда или титул</label><input id="aw-title" list="aw-hints" value="${esc(AWD.title)}" placeholder="${sp==='cat'?'Best in Show':'ЛПП, CAC, Юный чемпион…'}"><datalist id="aw-hints">${(AW_HINT[sp]||AW_HINT.dog).map(h=>`<option value="${esc(h)}">`).join('')}</datalist>
+    <div class="two"><div><label>Дата</label><input type="date" id="aw-date" value="${AWD.date||''}" max="${today()}"></div><div><label>Выставка</label><input id="aw-event" value="${esc(AWD.event)}" placeholder="«Евразия 2026»"></div></div>
+    <label>Заметка</label><input id="aw-note" value="${esc(AWD.note)}" placeholder="Судья, оценка, город…">
+    <label>Фото диплома</label>${AWD.photo?`<img class="aw-big" src="${AWD.photo}" alt="" onclick="awPickPhoto()">`:`<button class="btn ghost" onclick="awPickPhoto()">📷 Добавить фото</button>`}
+    <div class="actions">${AWD.id?`<button class="btn ghost" style="color:var(--red,#c0503a)" onclick="delAward()">Удалить</button>`:''}<button class="btn" onclick="saveAward()">Сохранить</button></div>`)}
+function awPickPhoto(){awKeep();let i=document.getElementById('awPhotoIn');
+  if(!i){i=document.createElement('input');i.type='file';i.accept='image/*';i.id='awPhotoIn';i.hidden=true;document.body.appendChild(i);
+    i.onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();const url=URL.createObjectURL(f);
+      img.onload=()=>{const m=1000,k=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);AWD.photo=c.toDataURL('image/jpeg',.72);awSheet()};img.src=url;e.target.value=''}}
+  i.click()}
+function saveAward(){awKeep();if(!AWD.title){toast('Напишите награду или титул');return}const s=shData();
+  if(AWD.id){const i=s.awards.findIndex(x=>x.id===AWD.id);s.awards[i]={...AWD}}else{AWD.id=uid();s.awards.push({...AWD})}
+  save();closeSheet();shRender();toast('Награда сохранена 🏆');typeof goal==='function'&&goal('award_added')}
+function delAward(){if(!confirm('Удалить эту награду?'))return;const s=shData();s.awards=s.awards.filter(x=>x.id!==AWD.id);save();closeSheet();shRender()}
 /* ============ НОВОСТИ (пока вручную; позже — news.json из GitHub Actions + DeepSeek) ============ */
 const NEWS=[
- {id:'n2611-01',sp:'dog',d:'2026-11-17',e:'🏆',t:'«Евразия 2026»: 10 тысяч собак и два главных кубка',x:'14–15 ноября в «Крокус Экспо» прошла одна из крупнейших выставок собак в России: 276 пород, участники из 49 стран. Кубок Президента РКФ взял малый вандейский бассет-гриффон, Кубок СНГ — немецкий боксёр. В этом году РКФ исполнилось 35 лет, а 2026-й объявлен годом русского охотничьего спаниеля.',src:'Радио 1',u:'https://radio1.ru/news/obschestvo/v-krokus-ekspo-zavershilas-mezhdunarodnaya-vistavka-sobak-evraziya-2026/'},
+ {id:'n2611-01',pin:1,sp:'dog',d:'2026-11-17',e:'🏆',t:'«Евразия 2026»: 10 тысяч собак и два главных кубка',x:'14–15 ноября в «Крокус Экспо» прошла одна из крупнейших выставок собак в России: 276 пород, участники из 49 стран. Кубок Президента РКФ взял малый вандейский бассет-гриффон, Кубок СНГ — немецкий боксёр. В этом году РКФ исполнилось 35 лет, а 2026-й объявлен годом русского охотничьего спаниеля.',src:'Радио 1',u:'https://radio1.ru/news/obschestvo/v-krokus-ekspo-zavershilas-mezhdunarodnaya-vistavka-sobak-evraziya-2026/'},
  {id:'n2611-02',sp:'dog',d:'2026-11-17',e:'🐩',t:'Шпицы и пудели обогнали хаски и овчарок',x:'В конце 2026 года россияне чаще всего покупают компактных собак. Лидер — померанский шпиц, пудель переживает «второе рождение» за ум и шерсть, которая почти не линяет, а вельш-корги вошёл в тройку самых популярных пород по данным РКФ.',src:'URA.RU',u:'https://ura.news/articles/1053144924'},
  {id:'n2611-03',sp:'dog',d:'2026-11-18',e:'🤖',t:'Нейросеть понимает, что собака устала, — по её морде',x:'Учёные из Хайфского университета научили ИИ замечать усталость у служебных собак по обычному видео со смартфона. Система следит за 46 точками вокруг глаз, ушей, носа и пасти. В будущем такие технологии могут подсказывать хозяевам, что питомцу пора отдохнуть.',src:'ZME Science',u:'https://www.zmescience.com/ecology/animals-ecology/scientists-taught-ai-to-recognize-a-tired-dog-by-looking-at-its-face/'},
  {id:'n2611-04',sp:'dog',d:'2026-11-16',e:'🧠',t:'Собаку не обманешь: она замечает, когда вы улыбаетесь, но сердитесь',x:'Японские исследователи надели на трёх собак шапочки для записи мозговой активности и показывали им фото хозяина вместе с его голосом. Когда весёлое лицо сочеталось с сердитым тоном, мозг собак реагировал сильнее. Исследование пока маленькое, но очень трогательное.',src:'Barkley & Paws',u:'https://www.barkleyandpaws.com/trending/daily-dog-digest-monday-november-16-2026/'},
@@ -248,7 +353,7 @@ const NEWS=[
  {id:'n2611-09',sp:'cat',d:'2026-10-30',e:'🤗',t:'Чем чаще кошка рядом — тем лучше настроение хозяина',x:'Японские учёные повесили кошкам на ошейники крошечные датчики и измерили, сколько времени они проводят рядом с хозяевами. Те, к кому кошка приходила чаще, отмечали более хорошее настроение. Важны не годы вместе, а ежедневная близость.',src:'Progressive Charlestown',u:'https://www.progressive-charlestown.com/2026/10/scientists-find-that-cats-and-their.html'},
  {id:'n2611-10',sp:'cat',d:'2026-11-18',e:'📈',t:'«Котономика»: кошки — главная статья расходов на питомцев',x:'Мировой рынок всего, что связано с кошками, превысил 100 млрд евро. На кошек приходится 38,5% всех трат на домашних животных — больше, чем на любых других питомцев. В Японии это явление даже назвали «некономикой».',src:'ПРАЙМ',u:'https://1prime.ru/20261118/koshki-875337517.html'}
 ];
-const newsFor=sp=>NEWS.filter(n=>sp==='all'||n.sp===sp||n.sp==='all').sort((a,b)=>b.d.localeCompare(a.d));
+const newsFor=sp=>NEWS.filter(n=>sp==='all'||n.sp===sp||n.sp==='all').sort((a,b)=>(b.pin||0)-(a.pin||0)||b.d.localeCompare(a.d));
 const newsUnseen=sp=>newsFor(sp).filter(n=>!(D.newsSeen||[]).includes(n.id)).length;
 let newsSp=null;
 function newsItem(n,short){return `<article class="nw"><div class="nw-top"><span class="nw-e">${n.e}</span><span class="nw-d">${fmt(n.d)}</span>${(D.newsSeen||[]).includes(n.id)?'':'<span class="nw-new">новое</span>'}</div>
@@ -277,9 +382,10 @@ function render(){
 }
 function avatarHTML(){return D.dog.photo?`<img src="${D.dog.photo}" alt="">`:'🐩'}
 function lastWeight(){const w=[...D.weights].sort((a,b)=>a.date.localeCompare(b.date));return w[w.length-1]}
+function lastHeight(){const h=[...(D.heights||[])].sort((a,b)=>a.date.localeCompare(b.date));return h[h.length-1]}
 
 function homeV(){
-  const up=upcoming();const lw=lastWeight();
+  const up=upcoming();const lw=lastWeight();const lh=lastHeight();
   const soon=up.filter(u=>u.date>today()&&diff(today(),u.date)<=30);const later=up.filter(u=>diff(today(),u.date)>30).slice(0,5);
   const bd=D.dog.birth?nextBirthday():null;
   return `
@@ -291,6 +397,7 @@ function homeV(){
       <div class="stats">
         <span class="pill">🎈 ${age(D.dog.birth)}</span>
         ${lw?`<span class="pill" onclick="event.stopPropagation();openWeight()">⚖️ ${String(lw.kg).replace('.',',')} кг</span>`:''}
+        ${lh?`<span class="pill" onclick="event.stopPropagation();openHeight()">📏 ${String(lh.cm).replace('.',',')} см</span>`:''}
         <span class="pill" onclick="event.stopPropagation();bark(2)">🔊 Гав</span>
         ${bd!==null&&bd<=30?`<span class="pill">🎂 ДР через ${bd} дн.</span>`:''}
       </div>
@@ -301,8 +408,10 @@ function homeV(){
     <button onclick="openAdd('tick')"><span>🕷️</span>От клещей</button>
     <button onclick="openAdd('worm')"><span>🪱</span>Глисты</button>
     <button onclick="openWeight()"><span>⚖️</span>Вес</button>
+    <button onclick="openHeight()"><span>📏</span>Рост</button>
   </div>
   ${up.filter(u=>u.date<=today()).length?`<div class="card due"><h3>⏰ Ждут отметки</h3><p class="note" style="margin:-4px 0 4px">Нажмите, чтобы отметить «Сделали» или перенести дату.</p>${up.filter(u=>u.date<=today()).map(upRow).join('')}</div>`:''}
+  ${dayCard()}
   ${wNews()}
   <div class="card">
     <h3>Ближайшие 30 дней</h3>
@@ -362,12 +471,15 @@ function eventsMap(from,to){
 function logV(){
   const f=Object.keys(CATS);
   const recs=[...D.records].filter(r=>logFilter==='all'||r.cat===logFilter).sort((a,b)=>b.date.localeCompare(a.date));
-  const ws=[...D.weights].sort((a,b)=>a.date.localeCompare(b.date));
+  const ws=[...D.weights].sort((a,b)=>a.date.localeCompare(b.date));const hs=hSort(D.heights||[]);
   return `<div class="filter"><button class="${logFilter==='all'?'on':''}" onclick="logFilter='all';render()">Все</button>
     ${f.map(k=>`<button class="${logFilter===k?'on':''}" onclick="logFilter='${k}';render()">${CATS[k].i} ${CATS[k].n}</button>`).join('')}</div>
   ${logFilter==='all'?`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>⚖️ Вес</h3><button class="btn small sec" onclick="openWeight()">＋ Вес</button></div>
     ${ws.length>1?chart(ws):''}
     ${weightRows(ws,6)}
+  </div>`:''}
+  ${logFilter==='all'?`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>📏 Рост в холке</h3><button class="btn small sec" onclick="openHeight()">＋ Рост</button></div>
+    ${hs.length>1?chart(hs,'cm'):''}${hRows(hs,6)}${hProgress(hs)}
   </div>`:''}
   <div class="card"><h3>История</h3>${recs.map(recRow).join('')||'<div class="empty">Пока пусто</div>'}</div>`;
 }
@@ -379,9 +491,9 @@ function weightRows(ws,n){
   return (n?rows.slice(0,n):rows).map(({w,d})=>`<div class="wrow" onclick="delWeight('${w.id}')"><div>${b?ageAt(b,w.date):fmt(w.date)}<small>${fmt(w.date)}</small></div>
     <span class="dlt" style="color:${d>0?'#3fae7a':d<0?'var(--red)':'#8d8292'}">${d===null?'':(d>0?'+':'')+String(d).replace('.',',')}</span><b>${String(w.kg).replace('.',',')} кг</b></div>`).join('');
 }
-function chart(ws){
-  const W=320,H=150,p=24,b=D.dog.birth;
-  const xs=ws.map(w=>b?diff(b,w.date):parse(w.date).getTime()/864e5),ys=ws.map(w=>+w.kg);
+function chart(ws,key){
+  key=key||'kg';const W=320,H=150,p=24,b=D.dog.birth;
+  const xs=ws.map(w=>b?diff(b,w.date):parse(w.date).getTime()/864e5),ys=ws.map(w=>+w[key]);
   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys)*0.9,y1=Math.max(...ys)*1.06;
   const X=t=>p+(W-2*p)*((t-x0)/((x1-x0)||1)),Y=v=>H-p-(H-2*p)*((v-y0)/((y1-y0)||1));
   const pts=ws.map((w,i)=>[X(xs[i]),Y(ys[i])]);
@@ -397,6 +509,40 @@ function weightCard(){
     ${ws.length>1?chart(ws):ws.length?'<p class="note">График появится после второго взвешивания.</p>':''}${weightRows(ws)}
     ${ws.length?'<p class="note" style="margin-top:6px">Возраст на день взвешивания. Нажмите на строку, чтобы удалить.</p>':''}</div>`;
 }
+/* --- Рост в холке --- */
+function hSort(hs){return [...hs].sort((a,b)=>a.date.localeCompare(b.date))}
+function hRows(hs,n){if(!hs.length)return '<div class="empty">Добавьте первый замер роста</div>';const b=D.dog.birth;
+  const rows=hs.map((w,i)=>({w,d:i?Math.round((w.cm-hs[i-1].cm)*10)/10:null})).reverse();
+  return (n?rows.slice(0,n):rows).map(({w,d})=>`<div class="wrow" onclick="delHeight('${w.id}')"><div>${b?ageAt(b,w.date):fmt(w.date)}<small>${fmt(w.date)}</small></div><span class="dlt" style="color:${d>0?'#3fae7a':d<0?'var(--red)':'var(--muted,#8d8292)'}">${d===null?'':(d>0?'+':'')+String(d).replace('.',',')}</span><b>${String(w.cm).replace('.',',')} см</b></div>`).join('')}
+function hProgress(hs){if(hs.length<2)return '';const a=hs[0],z=hs[hs.length-1],dd=Math.round((z.cm-a.cm)*10)/10,days=diff(a.date,z.date);
+  if(days<=0)return '';return `<p class="note" style="margin:8px 0 0">📈 За ${days} ${plural(days,'день','дня','дней')} рост ${dd>0?'+':''}${String(dd).replace('.',',')} см — с ${fmt(a.date)} по ${fmt(z.date)}</p>`}
+function heightHist(){const hs=hSort(D.heights||[]);if(!hs.length)return '';
+  return `<h3 style="margin-top:20px">📈 История роста</h3>${hs.length>1?chart(hs,'cm'):'<p class="note">График появится после второго замера.</p>'}${hRows(hs)}${hProgress(hs)}`}
+function heightCard(){const hs=hSort(D.heights||[]);
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>📏 Рост в холке</h3><button class="btn small sec" onclick="openHeight()">＋ Рост</button></div>${hs.length>1?chart(hs,'cm'):hs.length?'<p class="note">График появится после второго замера.</p>':''}${hRows(hs)}${hProgress(hs)}${hs.length?'<p class="note" style="margin-top:6px">Возраст на день замера. Нажмите на строку, чтобы удалить.</p>':''}</div>`}
+function wHeight(p){
+  const hs=hSort(p.heights||[]);const lh=hs[hs.length-1],ph=hs[hs.length-2];
+  if(!lh)return `<div class="w wtap" onclick="openHeight()"><div class="lbl">Рост в холке</div><div class="big">— см</div><div class="sm">Нажмите, чтобы измерить</div><div style="margin-top:auto;font-size:30px;text-align:right">📏</div></div>`;
+  const d=ph?Math.round((lh.cm-ph.cm)*10)/10:0;
+  let spark='';if(hs.length>1){const v=hs.slice(-8).map(w=>+w.cm),mn=Math.min(...v),mx=Math.max(...v);const pts=v.map((x,i)=>[i*(100/(v.length-1)),40-((x-mn)/((mx-mn)||1))*34]);
+    spark=`<svg class="spark" viewBox="-3 -3 106 46" preserveAspectRatio="none"><polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${pts.map(q=>q.join(',')).join(' ')}"/></svg>`}
+  return `<div class="w wtap" onclick="openHeight()"><div class="lbl">Рост в холке</div><div class="big">${lh.cm} <span style="font-size:16px">см</span></div><div class="sm">${ph?(d>0?'▲ +'+d:d<0?'▼ '+d:'без изменений')+' · ':''}${fmt(lh.date)}</div>${spark}</div>`;
+}
+function openHeight(){
+  sheet(`<h3>📏 Рост в холке</h3>
+  <div class="two"><div><label>Дата (можно прошлую)</label><input type="date" id="h-date" value="${today()}"></div><div><label>Рост, см</label><input type="number" step="0.5" inputmode="decimal" id="h-cm" placeholder="25"></div></div>
+  <p class="note">Меряют от пола до высшей точки холки: питомец стоит ровно, голова не опущена.</p>
+  ${(D.dog.birth)?`<p class="note" id="h-age">Возраст в этот день: ${ageAt(D.dog.birth,today())}</p>`:''}
+  <div class="actions"><button class="btn" onclick="saveH()">Сохранить</button></div>${heightHist()}`);
+  setTimeout(()=>document.getElementById('h-cm').focus(),250);
+  const hd=document.getElementById('h-date');hd.max=today();
+  hd.oninput=()=>{const a=document.getElementById('h-age');if(a)a.textContent='Возраст в этот день: '+ageAt(D.dog.birth,hd.value)};
+}
+function saveH(){const cm=parseFloat(document.getElementById('h-cm').value.replace(',','.'));const d=document.getElementById('h-date').value;
+  if(!cm||!d){toast('Введите рост в холке');return}
+  const o=D;o.heights=o.heights||[];o.heights.push({id:uid(),date:d,cm:Math.round(cm*10)/10});save();closeSheet();render();toast('Рост сохранён')}
+function delHeight(id){if(confirm('Удалить этот замер роста?')){const o=D;o.heights=(o.heights||[]).filter(x=>x.id!==id);save();render();if(document.getElementById('mask').classList.contains('open')&&document.getElementById('h-cm'))openHeight()}}
+
 function dogV(){
   const d=D.dog;
   const kv=(k,v)=>v?`<div class="kv"><span>${k}</span><b style="text-align:right">${esc(v)}</b></div>`:'';
@@ -409,7 +555,9 @@ function dogV(){
     ${d.notes?`<div class="note" style="padding-top:8px">${esc(d.notes)}</div>`:''}
     <button class="btn ghost" style="margin-top:12px" onclick="openDog()">✏️ Изменить данные</button>
   </div>
+  ${showCard()}
   ${weightCard()}
+  ${heightCard()}
   <div class="card"><h3>📱 Иконка на экране «Домой»</h3><p class="note">На иконке — фото из профиля. iPhone запоминает иконку при установке, поэтому после смены фото иконку нужно переустановить: 1) «Сохранить копию» ниже; 2) открыть сайт в Safari → «Поделиться» → «На экран Домой»; 3) в новой иконке «Загрузить» копию; 4) старую иконку удалить.</p></div>
   <div class="card"><h3>🔔 Напоминания</h3>
     <p class="note">Приложение работает без интернета, но само присылать уведомления iPhone ему не позволяет. Поэтому ближайшие дела выгружаются в Календарь iPhone — он напомнит за день и в день процедуры.</p>
@@ -613,7 +761,7 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;if(tab==='cal'){calMonth=new Date();selDay=today()}render()});
 render();
-if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}
 </script>
 </body>
 </html>
