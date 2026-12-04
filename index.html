@@ -571,8 +571,8 @@ function dogV(){
   ${heightCard()}
   <div class="card"><h3>📱 Иконка на экране «Домой»</h3><p class="note">На иконке — фото из профиля. iPhone запоминает иконку при установке, поэтому после смены фото иконку нужно переустановить: 1) «Сохранить копию» ниже; 2) открыть сайт в Safari → «Поделиться» → «На экран Домой»; 3) в новой иконке «Загрузить» копию; 4) старую иконку удалить.</p></div>
   <div class="card"><h3>🔔 Напоминания</h3>
-    <p class="note">Приложение работает без интернета, но само присылать уведомления iPhone ему не позволяет. Поэтому ближайшие дела выгружаются в Календарь iPhone — он напомнит за день и в день процедуры.</p>
-    <p class="note">🐩 Гав: когда открываете приложение и есть дела на сегодня или просроченные, при первом касании Шакира гавкает.</p><label>Время напоминания</label><input type="time" value="${D.remindTime}" onchange="D.remindTime=this.value;save()">
+    <p class="note">Приложение работает без интернета, но само присылать уведомления iPhone ему не позволяет. Поэтому ближайшие дела выгружаются в Календарь iPhone — он напомнит заранее — за выбранное число дней — и в день процедуры.</p>
+    <p class="note">🐩 Гав: когда открываете приложение и есть дела на сегодня или просроченные, при первом касании Шакира гавкает.</p><label>Время напоминания</label><input type="time" value="${D.remindTime}" onchange="D.remindTime=this.value;save()"><label style="margin-top:12px">Напомнить заранее</label><select onchange="D.remindLead=+this.value;save()">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${(D.remindLead||1)===n?'selected':''}>за ${n} ${plural(n,'день','дня','дней')}</option>`).join('')}</select>
     <button class="btn" style="margin-top:12px" onclick="exportICS()">📆 Добавить в Календарь iPhone</button><p class="note" style="margin-top:8px">Откроется список событий — нажмите «Добавить все». Если события не видны в Календаре: при добавлении выберите основной календарь (обычно «Календарь» или iCloud), а в приложении Календарь проверьте, что он включён в списке «Календари».</p><button class="btn ghost" style="margin-top:6px" onclick="saveICS()">Сохранить файл</button>
   </div>
   <div class="card"><h3>💾 Резервная копия</h3>
@@ -742,7 +742,7 @@ function buildICS(){
     L.push('BEGIN:VEVENT','UID:'+u.id+'@pet-health','DTSTAMP:'+stamp,'DTSTART:'+dt,'DURATION:PT15M',
       'SUMMARY:'+escI(CATS[u.cat].i+' '+D.dog.name+': '+u.title),'DESCRIPTION:'+escI((u.note||'')+(u.repeat?' ('+repeatText(u.repeat)+')':'')));
     if(u.repeat&&u.kind==='auto'){let rr='RRULE:FREQ=DAILY;INTERVAL='+u.repeat;if(u.until)rr+=';UNTIL='+u.until.replace(/-/g,'')+'T235959';else if(u.repeat>1)rr+=';COUNT=6';else rr+=';COUNT=30';L.push(rr)}
-    if(u.repeat!==1)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Завтра','TRIGGER:-P1D','END:VALARM');
+    const lead=D.remindLead||1;if(u.repeat!==1)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+(lead===1?'Завтра':'За '+lead+' дн.'),'TRIGGER:-P'+lead+'D','END:VALARM');
     L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Сегодня','TRIGGER:PT0M','END:VALARM');
     if(u.repeat!==1)['P1D','P2D'].forEach(x=>L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Если ещё не сделали — отметьте в приложении','TRIGGER;RELATED=START:'+x,'END:VALARM'));
     L.push('END:VEVENT');
