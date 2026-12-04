@@ -155,6 +155,15 @@ svg.chart{width:100%;height:150px}
 .bh-row b{white-space:nowrap}
 .bh-row span{color:var(--muted);font-size:12.5px}
 </style>
+<style>
+.dy-sec{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#8a8478;margin:14px 0 2px}
+.alarm-btn{display:block;width:100%;margin-top:14px;text-align:left;background:#fff;border:1.5px dashed #e0c9b8;border-radius:16px;padding:11px 13px;font-family:inherit;font-size:14px;font-weight:700;color:#9a4a22}
+.alarm-btn small{display:block;font-weight:600;font-size:11.5px;color:#8a8478;margin-top:2px}
+.alarm-red{background:#fdf1ee;border:1px solid #f0d2c8;border-radius:16px;padding:12px 14px;margin-top:12px}
+.alarm-red b{display:block;color:#a3341f;font-size:14px;margin-bottom:4px}
+.alarm-red p{font-size:12.5px;color:#6b3a2c;margin:0 0 8px}
+.alarm-call{display:block;text-align:center;background:#a3341f;color:#fff;text-decoration:none;border-radius:12px;padding:10px;font-weight:800;font-size:13.5px}
+</style>
 </head>
 <body>
 <header><h1 id="title">Шакира</h1><button class="btn small" onclick="openAdd()">＋ Запись</button></header>
@@ -278,16 +287,31 @@ const icon=c=>`<div class="ic" style="background:color-mix(in srgb,${CATS[c].c} 
 const YN=(a,b)=>[['y',a||'Да',2],['n',b||'Нет',0]];
 const MOOD={k:'mood',q:'Настроение сегодня',o:[['4','😄',3],['3','🙂',2],['2','😐',1],['1','😔',0]],emo:1};
 const DAYQ={dog:[
-  {k:'walk',q:'Сколько гуляли?',o:[['0','Не гуляли',0],['30','До 30 мин',1],['60','30–60 мин',2],['90','Больше часа',3]]},
-  {k:'door',q:['Встречал у двери?','Встречала у двери?'],o:YN('Да! 🥰')},
-  {k:'cmd',q:['Слушался команд?','Слушалась команд?'],o:[['y','Отлично',2],['m','Так себе',1],['n','Совсем нет',0]]},
-  {k:'play',q:'Играли вместе?',o:YN()},MOOD],
- cat:[
-  {k:'purr',q:['Мурчал у вас на руках?','Мурчала у вас на руках?'],o:YN('Да! 🥰')},
-  {k:'play',q:'Играли (удочка, мячик)?',o:YN()},
-  {k:'sleep',q:['Спал рядом с вами?','Спала рядом с вами?'],o:YN()},
-  {k:'pet',q:['Сам пришёл погладиться?','Сама пришла погладиться?'],o:YN()},MOOD]};
-function dyHost(){return D.dog}
+ {k:'walk',q:'Гуляли?',o:[['no','Не гуляли',0],['yes','Гуляли',2]]},
+ {k:'wl',q:'Сколько',o:[['lt','Меньше часа',1],['gt','Больше часа',2]]},
+ {k:'smile',q:'Улыбалась вам?',o:[['y','Да, улыбалась 🥰',2],['n','Нет, не улыбалась',0]]},
+ {k:'mood',q:'Какая была',o:[['prank','Озорная',2],['soft','Ласковая',2],['sleepy','Сонная',1],['biz','Деловая',1],['worry','Тревожная',0],['sad','Грустная',0]]},
+ {k:'tail',q:'Хвост',o:[['wag','Вилял',2],['calm','Спокойный',1],['down','Поджат',0]]},
+ {k:'nose',q:'Нос',o:[['wet','Мокрый и холодный',2],['warm','Тёплый, влажный',1],['dry','Сухой и тёплый',0]]},
+ {k:'app',q:'Аппетит',o:[['good','Ела с аппетитом',2],['meh','Ела вяло',1],['no','Отказалась от еды',0]]},
+ {k:'meals',q:'Сколько было приёмов пищи',o:[['1','1',0],['2','2',1],['3','3',2],['4','4',1],['5','5',1]]},
+ {k:'ontime',q:'Поела вовремя',o:[['y','По расписанию',2],['late','Позже',1],['skip','Пропустили',0]]},
+ {k:'water',q:'Вода',o:[['y','Пила охотно',2],['low','Пила мало',1],['no','Не пила',0]]},
+ {k:'stool',q:'Стул',o:[['ok','Обычный',2],['soft','Мягкий',1],['loose','Жидкий',0],['const','Запор',1]]},
+ {k:'act',q:'Активность',o:[['hi','Бодрая',2],['mid','Спокойная',1],['low','Вялая',0]]}
+],cat:[
+ {k:'play',q:'Играли?',o:[['no','Не играли',0],['yes','Играли',2]]},
+ {k:'smile',q:'Мурчала вам?',o:[['y','Да 🥰',2],['n','Нет',0]]},
+ {k:'mood',q:'Какая была',o:[['prank','Озорная',2],['soft','Ласковая',2],['sleepy','Сонная',1],['biz','Деловая',1],['worry','Тревожная',0],['sad','Грустная',0]]},
+ {k:'tail',q:'Хвост',o:[['wag','Вилял',2],['calm','Спокойный',1],['down','Поджат',0]]},
+ {k:'nose',q:'Нос',o:[['wet','Мокрый и холодный',2],['warm','Тёплый, влажный',1],['dry','Сухой и тёплый',0]]},
+ {k:'app',q:'Аппетит',o:[['good','Ела с аппетитом',2],['meh','Ела вяло',1],['no','Отказалась от еды',0]]},
+ {k:'meals',q:'Сколько было приёмов пищи',o:[['1','1',0],['2','2',1],['3','3',2],['4','4',1],['5','5',1]]},
+ {k:'ontime',q:'Поела вовремя',o:[['y','По расписанию',2],['late','Позже',1],['skip','Пропустили',0]]},
+ {k:'water',q:'Вода',o:[['y','Пила охотно',2],['low','Пила мало',1],['no','Не пила',0]]},
+ {k:'stool',q:'Стул',o:[['ok','Обычный',2],['soft','Мягкий',1],['loose','Жидкий',0],['const','Запор',1]]},
+ {k:'act',q:'Активность',o:[['hi','Бодрая',2],['mid','Спокойная',1],['low','Вялая',0]]}
+]}; function dyHost(){return D.dog}
 function dySp(){return 'dog'}
 function dyFem(){const h=dyHost();return h.sex==='Девочка'||(!h.sex&&dySp()==='cat')}
 function dyQs(){return DAYQ[dySp()]||DAYQ.dog}
@@ -307,7 +331,7 @@ function dyWeek(){const d=dyDays();const wd=['вс','пн','вт','ср','чт',
 function openBehavior(){
   const d=dyDays(),t=today(),a=d[t],sc=dyScore(a);
   const days=Object.keys(d).sort().reverse().slice(0,14);
-  sheet(`<h3>Журнал поведения</h3>
+  sheet(`<h3>Забота о питомце</h3>
     <p class="note" style="margin:-4px 0 6px">Как ${dyFem()?'она':'он'} себя чувствует: прогулки, встречи, команды, настроение.</p>
     <div class="card" style="margin:8px 0 10px"><b>Сегодня, ${fmt(t)}</b>
       <p class="note" style="margin:4px 0 8px">${dyDone(a)?(sc==null?'Записано':'Записано · индекс счастья '+sc):'Ещё не отмечено'}</p>
@@ -319,21 +343,47 @@ function openBehavior(){
         :'<p class="note" style="margin-top:6px">Пока пусто — отметьте первый день.</p>'}
     </div>`);
 }
-function dayCard(){const h=dyHost();if(!h||!h.name&&!h.species)return'';const a=dyDays()[today()];const fem=dyFem();const st=dyStreak();
+
+const DAYSEC=[['Прогулка',['walk','wl']],['Настроение',['smile','mood','tail']],['Здоровье',['nose','app','meals','ontime','water','stool','act']]];
+function dyQ(k){return dyQs().find(q=>q.k===k)}
+const ALARMQ=[
+ {k:'vomit',q:'Рвота',o:[['no','Не было',0],['once','Один раз',1],['many','Несколько раз',2],['blood','С кровью',3]]},
+ {k:'urin',q:'Мочеиспускание',o:[['ok','Как обычно',0],['often','Часто',1],['hard','С трудом',2],['blood','С кровью',3]]},
+ {k:'eyes',q:'Глаза',o:[['ok','Чистые',0],['tear','Слезятся',1],['red','Покраснели',2],['pus','Гной',3]]},
+ {k:'ears',q:'Уши',o:[['ok','Чистые',0],['dirty','Грязные',1],['itch','Чешет',1],['smell','Запах',2]]},
+ {k:'skin',q:'Кожа',o:[['ok','Без изменений',0],['itch','Чешется',1],['dand','Перхоть',1],['bald','Залысины',2]]},
+ {k:'breath',q:'Дыхание',o:[['ok','Ровное',0],['fast','Учащённое',1],['cough','Кашель',2],['dys','Одышка',3]]},
+ {k:'gait',q:'Походка',o:[['ok','Обычная',0],['limp','Хромает',2],['tremble','Дрожит',2]]},
+ {k:'temp',q:'Температура',o:[['no','Не мерили',0],['ok','37,5–39,0',0],['high','Выше 39,5',3],['low','Ниже 37,5',3]]}
+];
+function alData(){const h=dyHost();h.alarm=h.alarm||{};return h.alarm}
+function alSet(k,v){const a=alData(),t=today();a[t]=a[t]||{};a[t][k]=a[t][k]===v?undefined:v;if(a[t][k]===undefined)delete a[t][k];Object.keys(a).sort().slice(0,-60).forEach(x=>delete a[x]);save();openAlarm()}
+function alDanger(a){return a&&ALARMQ.some(q=>{const o=q.o.find(x=>x[0]===a[q.k]);return o&&o[2]>=3})}
+function openAlarm(){
+  const a=(dyHost().alarm||{})[today()]||{};
+  sheet(`<h3>Что-то не так</h3>
+    <p class="note" style="margin:-4px 0 4px">Отметьте, если было. Это не каждый день — только когда заметили.</p>
+    ${ALARMQ.map(q=>`<div class="dy-q"><div class="dy-t">${q.q}</div><div class="cats">${q.o.map(o=>`<button class="${a[q.k]===o[0]?'on':''}" onclick="alSet('${q.k}','${o[0]}')">${o[1]}</button>`).join('')}</div></div>`).join('')}
+    ${alDanger(a)?`<div class="alarm-red"><b>Похоже, нужен врач</b><p>Есть пункт, с которым не ждут: кровь, одышка или сильная вялость.</p><a href="tel:${esc(dyHost().vetPhone||'')}" class="alarm-call">Позвонить в клинику</a></div>`:''}
+    <div class="actions"><button class="btn" onclick="closeSheet()">Готово</button></div>`);
+}
+function dayCard(){const h=dyHost();if(!h||!h.name&&!h.species)return'';const a=dyDays()[today()];const fem=dyFem();const st=dyStreak();const al=(h.alarm||{})[today()];
   if(dyDone(a)&&!dyEdit){const sc=dyScore(a);
     return `<div class="card dy"><div class="dy-h"><h3>✅ День записан</h3>${st>1?`<span class="dy-st">🔥 ${st} ${plural(st,'день','дня','дней')} подряд</span>`:''}</div>
-      <div class="dy-sum"><div class="dy-idx"><b>${sc}</b><span>индекс<br>счастья</span></div>${dyWeek()}</div>
+      <div class="dy-sum"><div class="dy-idx"><b>${sc==null?'—':sc}</b><span>индекс<br>счастья</span></div>${dyWeek()}</div>
       <p class="note" style="margin:8px 0 0">${sc>=80?'Отличный день! '+esc(h.name)+' '+(fem?'счастлива':'счастлив')+' 🥰':sc>=50?'Хороший день. Завтра можно ещё немного поиграть 🙂':'Непростой день. Побудьте завтра рядом подольше 💛'}</p>
-      <div class="dy-act"><button class="btn ghost small" onclick="dyEdit=true;render()">Изменить ответы</button><button class="btn ghost small" onclick="dyRemind()">🔔 Напоминать вечером</button></div></div>`}
-  return `<div class="card dy"><div class="dy-h"><h3>${h.name?esc(h.name)+', как':'Как'} прошёл день?</h3>${st?`<span class="dy-st">🔥 ${st}</span>`:''}</div>
-    <p class="note" style="margin:0 0 6px">Пара касаний — и видно, как ${fem?'она':'он'} себя чувствует.</p>
-    ${dyQs().map(q=>`<div class="dy-q"><div class="dy-t">${Array.isArray(q.q)?q.q[fem?1:0]:q.q}</div><div class="cats ${q.emo?'dy-emo':''}">${q.o.map(o=>`<button class="${a&&a[q.k]===o[0]?'on':''}" onclick="dySet('${q.k}','${o[0]}')">${o[1]}</button>`).join('')}</div></div>`).join('')}
+      ${alDanger(al)?`<p class="note" style="color:#a3341f;font-weight:700">⚠️ Отмечено «что-то не так» — посмотрите и, если не проходит, позвоните врачу.</p>`:''}
+      <div class="dy-act"><button class="btn ghost small" onclick="dyEdit=true;render()">Изменить ответы</button><button class="btn ghost small" onclick="dyRemind()">🔔 В 20:00</button><button class="btn ghost small" onclick="openAlarm()">⚠️ Что-то не так</button></div></div>`}
+  return `<div class="card dy"><div class="dy-h"><h3>Забота о питомце</h3>${st?`<span class="dy-st">🔥 ${st}</span>`:''}</div>
+    <p class="note" style="margin:0 0 4px">Пара касаний — и видно, как ${fem?'она':'он'} себя чувствует.</p>
+    ${DAYSEC.map(([t,ks])=>`<div class="dy-sec">${t}</div>`+ks.map(k=>{const q=dyQ(k);if(!q)return'';return `<div class="dy-q"><div class="dy-t">${Array.isArray(q.q)?q.q[fem?1:0]:q.q}</div><div class="cats">${q.o.map(o=>`<button class="${a&&a[q.k]===o[0]?'on':''}" onclick="dySet('${q.k}','${o[0]}')">${o[1]}</button>`).join('')}</div></div>`}).join('')).join('')}
+    <button class="alarm-btn" onclick="openAlarm()">⚠️ Что-то не так<small>рвота, глаза, уши, дыхание, температура</small></button>
     ${dyEdit?`<button class="btn ghost small" style="margin-top:10px" onclick="dyEdit=false;render()">Готово</button>`:''}</div>`}
 function dyRemind(){const h=dyHost();const t=today().replace(/-/g,'');const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
   const e=s=>String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lapki//RU','METHOD:PUBLISH','BEGIN:VEVENT','UID:day-'+(h.id||'pet')+'@lapki','DTSTAMP:'+stamp,'DTSTART:'+t+'T210000','DURATION:PT5M','RRULE:FREQ=DAILY',
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lapki//RU','METHOD:PUBLISH','BEGIN:VEVENT','UID:day-'+(h.id||'pet')+'@lapki','DTSTAMP:'+stamp,'DTSTART:'+t+'T200000','DURATION:PT5M','RRULE:FREQ=DAILY',
     'SUMMARY:'+e('🐾 '+(h.name?h.name+', как':'Как')+' прошёл день?'),'DESCRIPTION:'+e('Отметьте день в приложении: '+location.href.split('#')[0]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Как прошёл день?','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  shareFile('kak-proshel-den.ics',ics,'text/calendar');toast('Добавьте событие в календарь — он будет напоминать в 21:00')}
+  shareFile('kak-proshel-den.ics',ics,'text/calendar');toast('Добавьте событие в календарь — он будет напоминать в 20:00')}
 /* ============ ВЫСТАВКИ И НАГРАДЫ ============ */
 const SHOW_ST=[['yes','Участвуем'],['want','Хотим попробовать'],['no','Не участвуем']];
 const SHOW_INT={dog:[['shows','🏆 Выставки'],['train','🎓 Дрессировка'],['sport','🥏 Спорт: аджилити, фрисби'],['photo','📸 Фотосессии'],['travel','✈️ Путешествия'],['friendly','☕ Дог-френдли места'],['breed','🐾 Разведение']],
@@ -453,7 +503,7 @@ function homeV(){
     ${soon.length?soon.map(upRow).join(''):'<div class="empty">Ничего не запланировано 🎉<br>Отметьте сделанную прививку или таблетку с повтором — приложение само посчитает следующую дату.</div>'}
   </div>
   ${later.length?`<div class="card"><h3>Дальше</h3>${later.map(upRow).join('')}</div>`:''}
-  <div class="card" onclick="openBehavior()"><div class="rec-head"><h3 style="margin:0">📓 Журнал поведения</h3><span class="rec-arrow">›</span></div>
+  <div class="card" onclick="openBehavior()"><div class="rec-head"><h3 style="margin:0">📓 Забота о питомце</h3><span class="rec-arrow">›</span></div>
     <p class="s" style="margin:6px 0 0">${dyDone(dyDays()[today()])?(dyScore(dyDays()[today()])==null?'Записан сегодня':'Записан сегодня · индекс '+dyScore(dyDays()[today()])):'Отметьте, как прошёл день'}</p></div>
   <div class="card"><div class="rec-head" onclick="recOpen=!recOpen;render()"><h3 style="margin:0">Последние записи</h3><span class="rec-arrow">${recOpen?'▾':'›'}</span></div>
     ${recOpen?`${[...D.records].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(recRow).join('')||'<div class="empty">Пока пусто</div>'}`
