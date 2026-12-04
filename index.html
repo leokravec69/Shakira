@@ -149,6 +149,12 @@ svg.chart{width:100%;height:150px}
 .sheet-x{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.06);color:#6b5647;font-size:18px;line-height:1;font-weight:700;cursor:pointer}
 #sheet{position:relative}
 </style>
+<style>
+.bh-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.bh-row:last-child{border-bottom:0}
+.bh-row b{white-space:nowrap}
+.bh-row span{color:var(--muted);font-size:12.5px}
+</style>
 </head>
 <body>
 <header><h1 id="title">Шакира</h1><button class="btn small" onclick="openAdd()">＋ Запись</button></header>
@@ -297,6 +303,22 @@ function dySet(k,v){const d=dyDays();const t=today();d[t]=d[t]||{};d[t][k]=d[t][
 function dyWeek(){const d=dyDays();const wd=['вс','пн','вт','ср','чт','пт','сб'];let h='';
   for(let i=6;i>=0;i--){const day=addDays(today(),-i);const sc=dyScore(d[day]);h+=`<div class="dy-b"><i style="height:${sc==null?4:Math.max(8,sc)}%;${sc==null?'opacity:.25':''}"></i><span>${wd[parse(day).getDay()]}</span></div>`}
   return `<div class="dy-week">${h}</div>`}
+
+function openBehavior(){
+  const d=dyDays(),t=today(),a=d[t],sc=dyScore(a);
+  const days=Object.keys(d).sort().reverse().slice(0,14);
+  sheet(`<h3>Журнал поведения</h3>
+    <p class="note" style="margin:-4px 0 6px">Как ${dyFem()?'она':'он'} себя чувствует: прогулки, встречи, команды, настроение.</p>
+    <div class="card" style="margin:8px 0 10px"><b>Сегодня, ${fmt(t)}</b>
+      <p class="note" style="margin:4px 0 8px">${dyDone(a)?(sc==null?'Записано':'Записано · индекс счастья '+sc):'Ещё не отмечено'}</p>
+      <button class="btn small" onclick="closeSheet();dyEdit=true;render();scrollTo(0,0)">${dyDone(a)?'Изменить ответы':'Отметить день'}</button>
+    </div>
+    <div class="card"><b>Последние дни</b>
+      ${days.length?days.map(x=>{const v=d[x],s=dyScore(v);
+        return `<div class="bh-row"><b>${fmt(x)}</b><span>${dyDone(v)?(s==null?'записано':'индекс '+s):(s?'частично · '+s:'не завершено')}</span></div>`}).join('')
+        :'<p class="note" style="margin-top:6px">Пока пусто — отметьте первый день.</p>'}
+    </div>`);
+}
 function dayCard(){const h=dyHost();if(!h||!h.name&&!h.species)return'';const a=dyDays()[today()];const fem=dyFem();const st=dyStreak();
   if(dyDone(a)&&!dyEdit){const sc=dyScore(a);
     return `<div class="card dy"><div class="dy-h"><h3>✅ День записан</h3>${st>1?`<span class="dy-st">🔥 ${st} ${plural(st,'день','дня','дней')} подряд</span>`:''}</div>
@@ -431,6 +453,8 @@ function homeV(){
     ${soon.length?soon.map(upRow).join(''):'<div class="empty">Ничего не запланировано 🎉<br>Отметьте сделанную прививку или таблетку с повтором — приложение само посчитает следующую дату.</div>'}
   </div>
   ${later.length?`<div class="card"><h3>Дальше</h3>${later.map(upRow).join('')}</div>`:''}
+  <div class="card" onclick="openBehavior()"><div class="rec-head"><h3 style="margin:0">📓 Журнал поведения</h3><span class="rec-arrow">›</span></div>
+    <p class="s" style="margin:6px 0 0">${dyDone(dyDays()[today()])?(dyScore(dyDays()[today()])==null?'Записан сегодня':'Записан сегодня · индекс '+dyScore(dyDays()[today()])):'Отметьте, как прошёл день'}</p></div>
   <div class="card"><div class="rec-head" onclick="recOpen=!recOpen;render()"><h3 style="margin:0">Последние записи</h3><span class="rec-arrow">${recOpen?'▾':'›'}</span></div>
     ${recOpen?`${[...D.records].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(recRow).join('')||'<div class="empty">Пока пусто</div>'}`
       :`<p class="s" style="margin:6px 0 0">${D.records.length?`${D.records.length} ${plural(D.records.length,'запись','записи','записей')} · нажмите, чтобы посмотреть`:'Пока пусто'}</p>`}
