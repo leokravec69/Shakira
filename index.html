@@ -53,6 +53,8 @@ button{font:inherit;border:0;cursor:pointer}
 .btn.sec{background:var(--soft);color:var(--accent)}
 .btn.ghost{background:#f2e8e0;color:var(--ink)}
 .btn.small{width:auto;padding:7px 12px;font-size:14px;border-radius:11px}
+.rec-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.rec-arrow{font-size:20px;line-height:1;color:var(--muted);font-weight:700}
 .quick{display:flex;flex-wrap:wrap;gap:7px}
 .quick button{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:99px;padding:8px 14px;font-size:12.5px;font-weight:700;color:var(--ink);box-shadow:0 2px 8px rgba(150,90,50,.08);white-space:nowrap}
 .quick button span{font-size:16px;line-height:1;margin:0}
@@ -382,7 +384,7 @@ function newsV(){const sp=newsSp||'dog';const list=newsFor(sp);
   D.newsSeen=[...new Set([...(D.newsSeen||[]),...list.map(n=>n.id)])];save();
   return html}
 /* ===================== ЭКРАНЫ ===================== */
-let tab='home',calMonth=new Date(),selDay=today(),logFilter='all';
+let tab='home',calMonth=new Date(),selDay=today(),logFilter='all',recOpen=false;
 function render(){
   updateIcon();
   document.getElementById('title').textContent=D.dog.name||'Мой питомец';
@@ -429,8 +431,9 @@ function homeV(){
     ${soon.length?soon.map(upRow).join(''):'<div class="empty">Ничего не запланировано 🎉<br>Отметьте сделанную прививку или таблетку с повтором — приложение само посчитает следующую дату.</div>'}
   </div>
   ${later.length?`<div class="card"><h3>Дальше</h3>${later.map(upRow).join('')}</div>`:''}
-  <div class="card"><h3>Последние записи</h3>
-    ${[...D.records].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(recRow).join('')||'<div class="empty">Пока пусто</div>'}
+  <div class="card"><div class="rec-head" onclick="recOpen=!recOpen;render()"><h3 style="margin:0">Последние записи</h3><span class="rec-arrow">${recOpen?'▾':'›'}</span></div>
+    ${recOpen?`${[...D.records].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(recRow).join('')||'<div class="empty">Пока пусто</div>'}`
+      :`<p class="s" style="margin:6px 0 0">${D.records.length?`${D.records.length} ${plural(D.records.length,'запись','записи','записей')} · нажмите, чтобы посмотреть`:'Пока пусто'}</p>`}
   </div>`;
 }
 function nextBirthday(){const b=parse(D.dog.birth),t=new Date();let n=new Date(t.getFullYear(),b.getMonth(),b.getDate());if(iso(n)<today())n=new Date(t.getFullYear()+1,b.getMonth(),b.getDate());return diff(today(),iso(n))}
