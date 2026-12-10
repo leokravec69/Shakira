@@ -164,6 +164,18 @@ svg.chart{width:100%;height:150px}
 .alarm-red p{font-size:12.5px;color:#6b3a2c;margin:0 0 8px}
 .alarm-call{display:block;text-align:center;background:#a3341f;color:#fff;text-decoration:none;border-radius:12px;padding:10px;font-weight:800;font-size:13.5px}
 </style>
+<style>
+.hb{display:flex;align-items:flex-end;gap:5px;height:120px;margin:10px 0 6px}
+.hb i{flex:1;background:linear-gradient(#7aa86b,#2f4d34);border-radius:6px 6px 3px 3px;min-height:4px;position:relative}
+.hb i.low{background:linear-gradient(#e0a06f,#c97a5a)}
+.hb-lab{display:flex;gap:5px;font-size:9px;color:#8a8478;text-align:center}
+.hb-lab span{flex:1}
+.happy{display:flex;align-items:center;gap:12px;cursor:pointer}
+.happy .face{font-size:34px;line-height:1}
+.happy b{font-size:22px;display:block;line-height:1}
+.happy span{font-size:12px;color:#8a8478}
+.happy .go{margin-left:auto;font-size:20px;color:#8a8478}
+</style>
 </head>
 <body>
 <header><h1 id="title">Шакира</h1><button class="btn small" onclick="openAdd()">＋ Запись</button></header>
@@ -316,7 +328,7 @@ function dySp(){return 'dog'}
 function dyFem(){const h=dyHost();return h.sex==='Девочка'||(!h.sex&&dySp()==='cat')}
 function dyQs(){return DAYQ[dySp()]||DAYQ.dog}
 function dyDays(){const h=dyHost();if(!h.days)h.days={};return h.days}
-function dyScore(a){if(!a)return null;const qs=dyQs();let s=0,m=0,n=0;qs.forEach(q=>{const mx=Math.max(...q.o.map(o=>o[2]));m+=mx;const o=q.o.find(o=>o[0]===a[q.k]);if(o){s+=o[2];n++}});return n?Math.round(s/m*100):null}
+function dyScore(a){if(!a)return null;const qs=dyQs();let s=0,m=0,n=0;qs.forEach(q=>{const mx=Math.max(...q.o.map(o=>o[2]));m+=mx;let o=null;const v=a[q.k];if(Array.isArray(v)){o=q.o.filter(x=>v.includes(x[0])).sort((x,y)=>y[2]-x[2])[0]}else o=q.o.find(x=>x[0]===v);if(o){s+=o[2];n++}});return n?Math.round(s/m*100):null}
 function dyDone(a){return a&&dyQs().every(q=>a[q.k]!=null)}
 function dyStreak(){const d=dyDays();let day=today(),n=0;if(!d[day])day=addDays(day,-1);while(d[day]&&Object.keys(d[day]).length){n++;day=addDays(day,-1)}return n}
 let dyEdit=false;
@@ -367,6 +379,34 @@ function openAlarm(){
     ${alDanger(a)?`<div class="alarm-red"><b>Похоже, нужен врач</b><p>Есть пункт, с которым не ждут: кровь, одышка или сильная вялость.</p><a href="tel:${esc(dyHost().vetPhone||'')}" class="alarm-call">Позвонить в клинику</a></div>`:''}
     <div class="actions"><button class="btn" onclick="closeSheet()">Готово</button></div>`);
 }
+
+function dyMood(v){const d=dyDays(),t=today();d[t]=d[t]||{};const cur=d[t].mood;let arr=Array.isArray(cur)?cur.slice():(cur?[cur]:[]);
+  const bad=['worry','sad'];
+  if(arr.includes(v)){arr=arr.filter(x=>x!==v)}
+  else{
+    if(bad.includes(v)){arr=[v]}                      // тревожная/грустная — только одна, без «озорной»
+    else{arr=arr.filter(x=>!bad.includes(x));if(arr.length>=3)arr.shift();arr.push(v)}
+  }
+  d[t].mood=arr;save();render()}
+function happyScore(){const d=dyDays();for(let i=0;i<30;i++){const x=addDays(today(),-i);const v=dyScore(d[x]);if(v!=null)return v}return null}
+const MOOD_FACE={prank:'😜',soft:'🥰',sleepy:'😴',biz:'🧐',worry:'😟',sad:'😔'};
+function lastMoodFace(){const d=dyDays();for(let i=0;i<14;i++){const v=d[addDays(today(),-i)];if(v&&v.mood){const m=Array.isArray(v.mood)?v.mood[0]:v.mood;if(MOOD_FACE[m])return MOOD_FACE[m]}}return null}
+function happyFace(v){return lastMoodFace()||(v==null?'🙂':v>=80?'🥰':v>=60?'😊':v>=40?'🙂':'😔')}
+function happyCard(){const v=happyScore();if(v==null)return '';
+  return `<div class="card happy" onclick="openHappy()"><div class="face">${happyFace(v)}</div><div><b>${v}%</b><span>${D.dog.species==='cat'?'🐈':'🐕'} индекс счастья</span></div><div class="go">›</div></div>`}
+function openHappy(){
+  const d=dyDays();const days=[];for(let i=13;i>=0;i--)days.push(addDays(today(),-i));
+  const vals=days.map(x=>dyScore(d[x]));
+  const bars=days.map((x,i)=>{const v=vals[i];const h=v==null?4:Math.max(4,Math.round(v));return `<i class="${v!=null&&v<50?'low':''}" style="height:${h}%"></i>`}).join('');
+  const lab=days.map((x,i)=>`<span>${i%3===0?fmt(x).split(' ')[0]:''}</span>`).join('');
+  const done=vals.filter(v=>v!=null).length;const avg=done?Math.round(vals.filter(v=>v!=null).reduce((a,b)=>a+b,0)/done):null;
+  const best=done?Math.max(...vals.filter(v=>v!=null)):null;
+  sheet(`<h3>Счастливая жизнь</h3>
+    <p class="note" style="margin:-4px 0 4px">Индекс счастья по дням — из ответов «Забота о питомце».</p>
+    <div class="hb">${bars}</div><div class="hb-lab">${lab}</div>
+    ${done?`<p class="note" style="margin-top:8px">Средний за 14 дней — ${avg}%, лучший день — ${best}%. Заполнено ${done} из 14.</p>`:'<p class="note" style="margin-top:8px">Пока нет заполненных дней — отметьте сегодняшний.</p>'}
+    <div class="actions"><button class="btn" onclick="closeSheet()">Закрыть</button></div>`);
+}
 function dayCard(){const h=dyHost();if(!h||!h.name&&!h.species)return'';const a=dyDays()[today()];const fem=dyFem();const st=dyStreak();const al=(h.alarm||{})[today()];
   if(dyDone(a)&&!dyEdit){const sc=dyScore(a);
     return `<div class="card dy"><div class="dy-h"><h3>✅ День записан</h3>${st>1?`<span class="dy-st">🔥 ${st} ${plural(st,'день','дня','дней')} подряд</span>`:''}</div>
@@ -376,7 +416,7 @@ function dayCard(){const h=dyHost();if(!h||!h.name&&!h.species)return'';const a=
       <div class="dy-act"><button class="btn ghost small" onclick="dyEdit=true;render()">Изменить ответы</button><button class="btn ghost small" onclick="dyRemind()">🔔 В 20:00</button><button class="btn ghost small" onclick="openAlarm()">⚠️ Что-то не так</button></div></div>`}
   return `<div class="card dy"><div class="dy-h"><h3>Забота о питомце</h3>${st?`<span class="dy-st">🔥 ${st}</span>`:''}</div>
     <p class="note" style="margin:0 0 4px">Пара касаний — и видно, как ${fem?'она':'он'} себя чувствует.</p>
-    ${DAYSEC.map(([t,ks])=>`<div class="dy-sec">${t}</div>`+ks.map(k=>{const q=dyQ(k);if(!q)return'';return `<div class="dy-q"><div class="dy-t">${Array.isArray(q.q)?q.q[fem?1:0]:q.q}</div><div class="cats">${q.o.map(o=>`<button class="${a&&a[q.k]===o[0]?'on':''}" onclick="dySet('${q.k}','${o[0]}')">${o[1]}</button>`).join('')}</div></div>`}).join('')).join('')}
+    ${DAYSEC.map(([t,ks])=>`<div class="dy-sec">${t}</div>`+ks.map(k=>{const q=dyQ(k);if(!q)return'';return `<div class="dy-q"><div class="dy-t">${Array.isArray(q.q)?q.q[fem?1:0]:q.q}</div><div class="cats">${q.o.map(o=>{const sel=q.k==='mood'?(Array.isArray(a&&a.mood)?a.mood.includes(o[0]):a&&a.mood===o[0]):(a&&a[q.k]===o[0]);return `<button class="${sel?'on':''}" onclick="${q.k==='mood'?`dyMood('${o[0]}')`:`dySet('${q.k}','${o[0]}')`}">${o[1]}</button>`}).join('')}</div></div>`}).join('')).join('')}
     <button class="alarm-btn" onclick="openAlarm()">⚠️ Что-то не так<small>рвота, глаза, уши, дыхание, температура</small></button>
     ${dyEdit?`<button class="btn ghost small" style="margin-top:10px" onclick="dyEdit=false;render()">Готово</button>`:''}</div>`}
 function dyRemind(){const h=dyHost();const t=today().replace(/-/g,'');const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
@@ -427,6 +467,12 @@ function saveAward(){awKeep();if(!AWD.title){toast('Напишите награ�
 function delAward(){if(!confirm('Удалить эту награду?'))return;const s=shData();s.awards=s.awards.filter(x=>x.id!==AWD.id);save();closeSheet();shRender()}
 /* ============ НОВОСТИ (пока вручную; позже — news.json из GitHub Actions + DeepSeek) ============ */
 const NEWS=[
+  {id:'n2612-01',sp:'dog',d:'2026-12-10',e:'🏆',t:"20 декабря в Краснодаре — «Премия ЮФО»: выставка всех пород",x:"Клуб «Афина» проводит выставку ранга САС ЧРКФ. Место — ТЦ МЕГА, Тургеневское шоссе, 27. Руководитель Артур Комирний, регистрация до 16 декабря. В тот же день проходит вторая выставка — ранга ЧФ «Виктория» (клубы «Афина» и «Созвездие»).",src:"РКФ",u:'https://rkf.online/exhibitions/95511'},
+  {id:'n2612-02',sp:'dog',d:'2026-12-10',e:'🏠',t:"«Краснодог» зовёт на выставку-пристройство 20–22 декабря",x:"Приют возобновил выставки в Мегацентре «Красная площадь». По итогам прошлых выходных домой уехали 6 животных.",src:"Краснодог",u:'https://krasnodog.ru/blog/novosti/'},
+  {id:'n2612-03',sp:'dog',d:'2026-12-10',e:'🐕',t:"150 корги в свитерах прошли по Лондону",x:"7 декабря около 150 корги в рождественских свитерах прошли парадом в память о Елизавете II.",src:"Телеканал Санкт-Петербург",u:'https://tvspb.ru/news/2026/12/7/okolo-150-korgi-v-sviterah-proshli-paradom-po-londonu-v-pamyat-o-elizavete-ii'},
+  {id:'n2612-04',sp:'dog',d:'2026-12-10',e:'🧬',t:"Собаки стареют по тем же маркерам, что и люди",x:"Dog Aging Project сравнил метаболические маркеры крови собак и людей: картины, связанные с ранней и поздней смертью, оказались похожи.",src:"EurekAlert",u:'https://www.eurekalert.org/news-releases/1131295'},
+  {id:'n2612-05',sp:'dog',d:'2026-12-10',e:'💛',t:"Собак возвращают в приюты из-за сложностей ухода",x:"Кинологи говорят: владельцы отказываются от питомцев, когда не справляются с уходом. Возвращённые собаки часто становятся пугливыми.",src:"ОСН",u:'https://www.osnmedia.ru/obshhestvo/dmitrieva-sobak-chasto-vozvrashhayut-v-priyut-iz-za-slozhnostej-uhoda/'},
+  {id:'n2612-06',sp:'dog',d:'2026-12-10',e:'📚',t:"В Краснодаре собирают книги ради помощи приютам",x:"Выручку от благотворительной распродажи направят «Краснодогу», центру «Пеликан» и центру реабилитации дельфинов «Дельфа».",src:"БезФормата",u:'https://krasnodar.bezformata.com/listnews/knigi-dlya/165787417/'},
  {id:'n2611-01',pin:1,sp:'dog',d:'2026-11-17',e:'🏆',t:'«Евразия 2026»: 10 тысяч собак и два главных кубка',x:'14–15 ноября в «Крокус Экспо» прошла одна из крупнейших выставок собак в России: 276 пород, участники из 49 стран. Кубок Президента РКФ взял малый вандейский бассет-гриффон, Кубок СНГ — немецкий боксёр. В этом году РКФ исполнилось 35 лет, а 2026-й объявлен годом русского охотничьего спаниеля.',src:'Радио 1',u:'https://radio1.ru/news/obschestvo/v-krokus-ekspo-zavershilas-mezhdunarodnaya-vistavka-sobak-evraziya-2026/'},
  {id:'n2611-02',sp:'dog',d:'2026-11-17',e:'🐩',t:'Шпицы и пудели обогнали хаски и овчарок',x:'В конце 2026 года россияне чаще всего покупают компактных собак. Лидер — померанский шпиц, пудель переживает «второе рождение» за ум и шерсть, которая почти не линяет, а вельш-корги вошёл в тройку самых популярных пород по данным РКФ.',src:'URA.RU',u:'https://ura.news/articles/1053144924'},
  {id:'n2611-03',sp:'dog',d:'2026-11-18',e:'🤖',t:'Нейросеть понимает, что собака устала, — по её морде',x:'Учёные из Хайфского университета научили ИИ замечать усталость у служебных собак по обычному видео со смартфона. Система следит за 46 точками вокруг глаз, ушей, носа и пасти. В будущем такие технологии могут подсказывать хозяевам, что питомцу пора отдохнуть.',src:'ZME Science',u:'https://www.zmescience.com/ecology/animals-ecology/scientists-taught-ai-to-recognize-a-tired-dog-by-looking-at-its-face/'},
@@ -496,7 +542,7 @@ function homeV(){
     <button onclick="openHeight()"><span>📏</span>Рост</button>
   </div>
   ${up.filter(u=>u.date<=today()).length?`<div class="card due"><h3>⏰ Ждут отметки</h3><p class="note" style="margin:-4px 0 4px">Нажмите, чтобы отметить «Сделали» или перенести дату.</p>${up.filter(u=>u.date<=today()).map(upRow).join('')}</div>`:''}
-  ${dayCard()}
+  ${dayCard()}${happyCard()}
   ${wNews()}
   <div class="card">
     <h3>Ближайшие 30 дней</h3>
