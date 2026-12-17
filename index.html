@@ -230,10 +230,10 @@ const DEFAULT={
     {id:'r4',cat:'vac',title:'Мультикан-6',date:'2026-08-15',note:'Серия № 8, по ветпаспорту',repeat:0,until:''},
     {id:'r5',cat:'worm',title:'Милпразон',date:'2026-09-19',note:'1 таблетка',repeat:0,until:''},
     {id:'r6',cat:'tick',title:'Симпарика 5 мг',date:'2026-10-09',note:'1 таблетка',repeat:0,until:''},
-    {id:'r7',cat:'worm',title:'Милпразон',date:'2026-11-15',note:'2-я таблетка (перенесена с 20.10)',repeat:90,until:''}
+    {id:'r7',cat:'worm',title:'Милпразон',date:'2026-11-15',note:'2-я таблетка (перенесена с 20.10)',repeat:90,until:''},
+    {id:'r8',cat:'tick',title:'Симпарика 5 мг',date:'2026-11-17',note:'2-я таблетка, дата с упаковки',repeat:35,until:''}
   ],
   plans:[
-    {id:'p1',cat:'tick',title:'Симпарика 5 мг',date:'2026-11-17',note:'2-я таблетка, дата с упаковки',repeat:35,until:''},
     {id:'p2',cat:'vac',title:'Мультикан-8',date:'2027-04-01',note:'Пометка в паспорте: «в 10 мес Мульт 8». Точную дату уточнить у врача',repeat:365,until:''}
   ],
   remindTime:'10:00',
@@ -246,6 +246,8 @@ if(!D.fix1){const a=D.records.find(r=>r.cat==='tick'&&r.date==='2026-11-16'&&/с
  if(a&&b)D.records=D.records.filter(r=>r!==a);D.fix1=1;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
 /* если Симпарика уже отмечена записью 17.11, убираем старый план, чтобы не было дубля */
 if(!D.fix2){const p=D.plans.find(x=>x.cat==='tick'&&x.date==='2026-11-17'&&/симпарик/i.test(x.title)),r=D.records.some(x=>x.cat==='tick'&&x.date==='2026-11-17'&&/симпарик/i.test(x.title));if(p&&r)D.plans=D.plans.filter(x=>x!==p);D.fix2=1;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+/* подтверждено: Симпарика сделана 17.11.2026; если в старых данных остался план, превращаем его в запись */
+if(!D.fix3){const p=D.plans.find(x=>x.cat==='tick'&&x.date==='2026-11-17'&&/симпарик/i.test(x.title)),r=D.records.some(x=>x.cat==='tick'&&x.date==='2026-11-17'&&/симпарик/i.test(x.title));if(p){if(!r)D.records.push({id:'sim-20261117',cat:'tick',title:p.title||'Симпарика 5 мг',date:'2026-11-17',note:p.note||'',repeat:p.repeat||35,until:p.until||''});D.plans=D.plans.filter(x=>x!==p)}D.fix3=1;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
 function load(){try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);return Object.assign(structuredClone(DEFAULT),o,{dog:Object.assign({},DEFAULT.dog,o.dog||{})});}}catch(e){}return structuredClone(DEFAULT)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Не удалось сохранить: мало места')}}
 const uid=()=>Math.random().toString(36).slice(2,10);
